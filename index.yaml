@@ -100,6 +100,16 @@ entries:
     version: 0.1.2
   ark-website-backend:
   - apiVersion: v2
+    appVersion: 1.1.2
+    created: "2026-12-19T15:22:00.931144957Z"
+    description: Deployment chart for the Ark Website backend API
+    digest: 37bb84f7fa2f63338621545f69b8472deb972a2b005f8b218d17e5236ba00a67
+    name: ark-website-backend
+    type: application
+    urls:
+    - ark-website-backend-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
     appVersion: 1.0.6
     created: "2026-10-14T19:31:37.385272954Z"
     description: Deployment chart for the Ark Website backend API
@@ -163,4 +173,4 @@ entries:
     urls:
     - stocks-alert-0.1.0.tgz
     version: 0.1.0
-generated: "2026-10-31T06:09:19.989964267Z"
+generated: "2026-12-19T15:22:00.931168461Z"
