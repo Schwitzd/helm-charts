@@ -1,6 +1,6 @@
 # ark-website-backend
 
-![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.6](https://img.shields.io/badge/AppVersion-1.0.6-informational?style=flat-square)
+![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.1.2](https://img.shields.io/badge/AppVersion-1.1.2-informational?style=flat-square)
 
 Deployment chart for the Ark Website backend API
 
@@ -23,7 +23,7 @@ Deployment chart for the Ark Website backend API
 | httpRoute.hostnames | list | `["chart-example.local"]` | List of hostnames for this route. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | image.repository | string | `"schwitzd/ark-website-backend"` | Container image repository. |
-| image.tag | string | `"1.0.6"` | Container image tag. |
+| image.tag | string | `"1.1.2"` | Container image tag. |
 | imagePullSecrets | list | `[]` | Image pull secrets for private registries. |
 | ingress.annotations | object | `{}` | Ingress annotations. |
 | ingress.className | string | `""` | Ingress class name. |
