@@ -3,7 +3,7 @@ image:
   # -- Container image repository.
   repository: schwitzd/stocks-alert
   # -- Container image tag.
-  tag: 1.2.0
+  tag: 2.0.0
   # -- Image pull policy.
   pullPolicy: IfNotPresent
 
@@ -14,8 +14,14 @@ fullnameOverride: ""
 
 # @section -- CronJob settings
 cronjob:
-  # -- Cron schedule for the stocks alert job.
-  schedule: "0 22 * * 1-5"
+  # -- Cron schedule for the stocks alert job: after the last exchange has closed.
+  schedule: "20 22 * * 1-5"
+  # -- Time zone of the schedule.
+  timeZone: "Europe/Zurich"
+  # -- Retries of a failed run. The app retries by itself, a repeated run can repeat notifications.
+  backoffLimit: 0
+  # -- Seconds after which a hanging run is stopped, so that it cannot block the next ones.
+  activeDeadlineSeconds: 900
   # -- Concurrency policy for the CronJob.
   concurrencyPolicy: Forbid
   # -- Successful job history limit.
@@ -37,19 +43,29 @@ cosmos:
     # -- Secret key for the Cosmos DB connection string.
     connectionStringKey: connection_string
 
-# @section -- Mailer settings
-mailer:
-  # -- Base URL of the fastapi-mailer service.
+# @section -- ntfy settings
+ntfy:
+  # -- Base URL of the ntfy server.
   url: ""
-  # -- Email address that receives the alerts.
-  recipient: ""
+  # -- Topic the notifications are published to.
+  topic: ""
   auth:
-    # -- Existing secret containing the mailer API key.
+    # -- Existing secret containing the ntfy access token.
     existingSecret: ""
-    # -- Mailer API key (chart creates a Secret when set and existingSecret is empty).
-    apiKey: ""
-    # -- Secret key for the mailer API key.
-    apiKeyKey: API_KEY
+    # -- ntfy access token (chart creates a Secret when set and existingSecret is empty).
+    token: ""
+    # -- Secret key for the ntfy access token.
+    tokenKey: token
+
+# @section -- Healthcheck settings
+# Optional dead-man's switch such as healthchecks.io. The ping URL is a secret.
+healthcheck:
+  # -- Existing secret containing the ping URL.
+  existingSecret: ""
+  # -- Ping URL (chart creates a Secret when set and existingSecret is empty).
+  url: ""
+  # -- Secret key for the ping URL.
+  urlKey: url
 
 # @section -- Pod configuration
 # -- Additional environment variables for the pod.

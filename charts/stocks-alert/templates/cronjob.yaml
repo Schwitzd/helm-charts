@@ -7,11 +7,16 @@ metadata:
     {{- include "stocks-alert.labels" . | nindent 4 }}
 spec:
   schedule: {{ .Values.cronjob.schedule | quote }}
+  {{- with .Values.cronjob.timeZone }}
+  timeZone: {{ . | quote }}
+  {{- end }}
   concurrencyPolicy: {{ .Values.cronjob.concurrencyPolicy }}
   successfulJobsHistoryLimit: {{ .Values.cronjob.successfulJobsHistoryLimit }}
   failedJobsHistoryLimit: {{ .Values.cronjob.failedJobsHistoryLimit }}
   jobTemplate:
     spec:
+      backoffLimit: {{ .Values.cronjob.backoffLimit }}
+      activeDeadlineSeconds: {{ .Values.cronjob.activeDeadlineSeconds }}
       template:
         metadata:
           labels:
@@ -50,16 +55,23 @@ spec:
                     secretKeyRef:
                       name: {{ .Values.cosmos.auth.existingSecret | default (include "stocks-alert.cosmosSecretName" .) }}
                       key: {{ .Values.cosmos.auth.connectionStringKey }}
-                - name: FASTAPI_MAILER_URL
-                  value: {{ .Values.mailer.url | quote }}
-                - name: EMAIL_RECIPIENT
-                  value: {{ .Values.mailer.recipient | quote }}
-                {{- if or .Values.mailer.auth.existingSecret .Values.mailer.auth.apiKey }}
-                - name: MAILER_API_KEY
+                - name: NTFY_URL
+                  value: {{ .Values.ntfy.url | quote }}
+                - name: NTFY_TOPIC
+                  value: {{ .Values.ntfy.topic | quote }}
+                - name: NTFY_TOKEN
                   valueFrom:
                     secretKeyRef:
-                      name: {{ .Values.mailer.auth.existingSecret | default (include "stocks-alert.mailerSecretName" .) }}
-                      key: {{ .Values.mailer.auth.apiKeyKey }}
+                      name: {{ .Values.ntfy.auth.existingSecret | default (include "stocks-alert.ntfySecretName" .) }}
+                      key: {{ .Values.ntfy.auth.tokenKey }}
+                {{- if or .Values.healthcheck.existingSecret .Values.healthcheck.url }}
+                # Optional: a missing secret must not stop the alerts, the app logs a warning.
+                - name: HEALTHCHECK_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.healthcheck.existingSecret | default (include "stocks-alert.healthcheckSecretName" .) }}
+                      key: {{ .Values.healthcheck.urlKey }}
+                      optional: true
                 {{- end }}
                 {{- with .Values.extraEnv }}
                 {{- toYaml . | nindent 16 }}
