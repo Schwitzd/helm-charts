@@ -154,6 +154,16 @@ entries:
     version: 1.0.0
   stocks-alert:
   - apiVersion: v2
+    appVersion: 2.0.0
+    created: "2026-12-26T10:40:47.26047014Z"
+    description: CronJob chart for Stocks Alert
+    digest: a074d8aeaed6e7498ded6bac6ccc0a23bbca4e5a5e6ddbc5a3732e3859bfc431
+    name: stocks-alert
+    type: application
+    urls:
+    - stocks-alert-2.0.0.tgz
+    version: 2.0.0
+  - apiVersion: v2
     appVersion: 1.2.0
     created: "2026-10-31T06:09:19.989936165Z"
     description: CronJob chart for Stocks Alert
@@ -173,4 +183,4 @@ entries:
     urls:
     - stocks-alert-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-19T15:22:00.931168461Z"
+generated: "2026-12-26T10:40:47.260486774Z"
