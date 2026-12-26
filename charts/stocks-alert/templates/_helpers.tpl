@@ -30,11 +30,20 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | quote }}
 {{- if empty .Values.cosmos.containerName -}}
 {{- fail "cosmos.containerName is required" -}}
 {{- end -}}
-{{- if empty .Values.mailer.url -}}
-{{- fail "mailer.url is required" -}}
+{{- if empty .Values.ntfy.url -}}
+{{- fail "ntfy.url is required" -}}
 {{- end -}}
-{{- if empty .Values.mailer.recipient -}}
-{{- fail "mailer.recipient is required" -}}
+{{- if empty .Values.ntfy.topic -}}
+{{- fail "ntfy.topic is required" -}}
+{{- end -}}
+{{- if and .Values.ntfy.auth.existingSecret .Values.ntfy.auth.token -}}
+{{- fail "ntfy.auth.existingSecret and ntfy.auth.token are mutually exclusive; set only one" -}}
+{{- end -}}
+{{- if not (or .Values.ntfy.auth.existingSecret .Values.ntfy.auth.token) -}}
+{{- fail "ntfy.auth.existingSecret or ntfy.auth.token must be set" -}}
+{{- end -}}
+{{- if and .Values.healthcheck.existingSecret .Values.healthcheck.url -}}
+{{- fail "healthcheck.existingSecret and healthcheck.url are mutually exclusive; set only one" -}}
 {{- end -}}
 {{- $hasExisting := not (empty .Values.cosmos.auth.existingSecret) -}}
 {{- $hasInline := not (empty .Values.cosmos.auth.connectionString) -}}
@@ -46,8 +55,12 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | quote }}
 {{- end -}}
 {{- end -}}
 
-{{- define "stocks-alert.mailerSecretName" -}}
-{{- printf "%s-mailer" (include "stocks-alert.fullname" .) -}}
+{{- define "stocks-alert.ntfySecretName" -}}
+{{- printf "%s-ntfy" (include "stocks-alert.fullname" .) -}}
+{{- end -}}
+
+{{- define "stocks-alert.healthcheckSecretName" -}}
+{{- printf "%s-healthcheck" (include "stocks-alert.fullname" .) -}}
 {{- end -}}
 
 {{- define "stocks-alert.cosmosSecretName" -}}

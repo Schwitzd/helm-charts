@@ -1,6 +1,6 @@
 # stocks-alert
 
-![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.2.0](https://img.shields.io/badge/AppVersion-1.2.0-informational?style=flat-square)
+![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.0.0](https://img.shields.io/badge/AppVersion-2.0.0-informational?style=flat-square)
 
 CronJob chart for Stocks Alert
 
@@ -14,22 +14,28 @@ CronJob chart for Stocks Alert
 | cosmos.auth.existingSecret | string | `""` | Existing secret containing the Cosmos DB connection string. |
 | cosmos.containerName | string | `""` | Cosmos DB container name. |
 | cosmos.databaseName | string | `""` | Cosmos DB database name. |
+| cronjob.activeDeadlineSeconds | int | `900` | Seconds after which a hanging run is stopped, so that it cannot block the next ones. |
+| cronjob.backoffLimit | int | `0` | Retries of a failed run. The app retries by itself, a repeated run can repeat notifications. |
 | cronjob.concurrencyPolicy | string | `"Forbid"` | Concurrency policy for the CronJob. |
 | cronjob.failedJobsHistoryLimit | int | `1` | Failed job history limit. |
-| cronjob.schedule | string | `"0 22 * * 1-5"` | Cron schedule for the stocks alert job. |
+| cronjob.schedule | string | `"20 22 * * 1-5"` | Cron schedule for the stocks alert job: after the last exchange has closed. |
 | cronjob.successfulJobsHistoryLimit | int | `3` | Successful job history limit. |
+| cronjob.timeZone | string | `"Europe/Zurich"` | Time zone of the schedule. |
 | extraEnv | list | `[]` | Additional environment variables for the pod. |
 | fullnameOverride | string | `""` | Override full release name for resources. |
+| healthcheck.existingSecret | string | `""` | Existing secret containing the ping URL. |
+| healthcheck.url | string | `""` | Ping URL (chart creates a Secret when set and existingSecret is empty). |
+| healthcheck.urlKey | string | `"url"` | Secret key for the ping URL. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | image.repository | string | `"schwitzd/stocks-alert"` | Container image repository. |
-| image.tag | string | `"1.2.0"` | Container image tag. |
-| mailer.auth.apiKey | string | `""` | Mailer API key (chart creates a Secret when set and existingSecret is empty). |
-| mailer.auth.apiKeyKey | string | `"API_KEY"` | Secret key for the mailer API key. |
-| mailer.auth.existingSecret | string | `""` | Existing secret containing the mailer API key. |
-| mailer.recipient | string | `""` | Email address that receives the alerts. |
-| mailer.url | string | `""` | Base URL of the fastapi-mailer service. |
+| image.tag | string | `"2.0.0"` | Container image tag. |
 | nameOverride | string | `""` | Override chart name for resources. |
 | nodeSelector | object | `{}` | Node selector for pod scheduling. |
+| ntfy.auth.existingSecret | string | `""` | Existing secret containing the ntfy access token. |
+| ntfy.auth.token | string | `""` | ntfy access token (chart creates a Secret when set and existingSecret is empty). |
+| ntfy.auth.tokenKey | string | `"token"` | Secret key for the ntfy access token. |
+| ntfy.topic | string | `""` | Topic the notifications are published to. |
+| ntfy.url | string | `""` | Base URL of the ntfy server. |
 | podAnnotations | object | `{}` | Annotations to add to the pod. |
 | podLabels | object | `{}` | Labels to add to the pod. |
 | podSecurityContext | object | `{"fsGroup":10001,"runAsGroup":10001,"runAsNonRoot":true,"runAsUser":10001}` | Pod-level security context applied to all containers. |
