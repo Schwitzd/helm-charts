@@ -1,6 +1,6 @@
 # stocks-alert
 
-![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.0.0](https://img.shields.io/badge/AppVersion-2.0.0-informational?style=flat-square)
+![Version: 3.0.0](https://img.shields.io/badge/Version-3.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.1.0](https://img.shields.io/badge/AppVersion-3.1.0-informational?style=flat-square)
 
 CronJob chart for Stocks Alert
 
@@ -9,11 +9,13 @@ CronJob chart for Stocks Alert
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity rules for pod scheduling. |
-| cosmos.auth.connectionString | string | `""` | Cosmos DB connection string (chart creates a Secret when set and existingSecret is empty). |
-| cosmos.auth.connectionStringKey | string | `"connection_string"` | Secret key for the Cosmos DB connection string. |
-| cosmos.auth.existingSecret | string | `""` | Existing secret containing the Cosmos DB connection string. |
+| cosmos.auth.clientIdKey | string | `"client_id"` | Secret key for the client ID. |
+| cosmos.auth.clientSecretKey | string | `"client_secret"` | Secret key for the client secret. |
+| cosmos.auth.existingSecret | string | `""` | Existing secret containing the Microsoft Entra application that reads and writes the container. |
+| cosmos.auth.tenantIdKey | string | `"tenant_id"` | Secret key for the tenant ID. |
 | cosmos.containerName | string | `""` | Cosmos DB container name. |
 | cosmos.databaseName | string | `""` | Cosmos DB database name. |
+| cosmos.endpoint | string | `""` | Cosmos DB account endpoint, such as https://account.documents.azure.com:443/. |
 | cronjob.activeDeadlineSeconds | int | `900` | Seconds after which a hanging run is stopped, so that it cannot block the next ones. |
 | cronjob.backoffLimit | int | `0` | Retries of a failed run. The app retries by itself, a repeated run can repeat notifications. |
 | cronjob.concurrencyPolicy | string | `"Forbid"` | Concurrency policy for the CronJob. |
@@ -28,7 +30,7 @@ CronJob chart for Stocks Alert
 | healthcheck.urlKey | string | `"url"` | Secret key for the ping URL. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | image.repository | string | `"schwitzd/stocks-alert"` | Container image repository. |
-| image.tag | string | `"2.0.0"` | Container image tag. |
+| image.tag | string | `"3.1.0"` | Container image tag. |
 | nameOverride | string | `""` | Override chart name for resources. |
 | nodeSelector | object | `{}` | Node selector for pod scheduling. |
 | ntfy.auth.existingSecret | string | `""` | Existing secret containing the ntfy access token. |

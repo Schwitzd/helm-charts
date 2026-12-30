@@ -45,13 +45,11 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | quote }}
 {{- if and .Values.healthcheck.existingSecret .Values.healthcheck.url -}}
 {{- fail "healthcheck.existingSecret and healthcheck.url are mutually exclusive; set only one" -}}
 {{- end -}}
-{{- $hasExisting := not (empty .Values.cosmos.auth.existingSecret) -}}
-{{- $hasInline := not (empty .Values.cosmos.auth.connectionString) -}}
-{{- if and $hasExisting $hasInline -}}
-{{- fail "cosmos.auth.existingSecret and cosmos.auth.connectionString are mutually exclusive; set only one" -}}
+{{- if empty .Values.cosmos.endpoint -}}
+{{- fail "cosmos.endpoint is required" -}}
 {{- end -}}
-{{- if not (or $hasExisting $hasInline) -}}
-{{- fail "cosmos.auth.existingSecret or cosmos.auth.connectionString must be set" -}}
+{{- if empty .Values.cosmos.auth.existingSecret -}}
+{{- fail "cosmos.auth.existingSecret is required" -}}
 {{- end -}}
 {{- end -}}
 
@@ -61,8 +59,4 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | quote }}
 
 {{- define "stocks-alert.healthcheckSecretName" -}}
 {{- printf "%s-healthcheck" (include "stocks-alert.fullname" .) -}}
-{{- end -}}
-
-{{- define "stocks-alert.cosmosSecretName" -}}
-{{- printf "%s-cosmos" (include "stocks-alert.fullname" .) -}}
 {{- end -}}

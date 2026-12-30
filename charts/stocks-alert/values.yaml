@@ -3,7 +3,7 @@ image:
   # -- Container image repository.
   repository: schwitzd/stocks-alert
   # -- Container image tag.
-  tag: 2.0.0
+  tag: 3.1.0
   # -- Image pull policy.
   pullPolicy: IfNotPresent
 
@@ -31,17 +31,21 @@ cronjob:
 
 # @section -- Cosmos DB settings
 cosmos:
+  # -- Cosmos DB account endpoint, such as https://account.documents.azure.com:443/.
+  endpoint: ""
   # -- Cosmos DB database name.
   databaseName: ""
   # -- Cosmos DB container name.
   containerName: ""
   auth:
-    # -- Existing secret containing the Cosmos DB connection string.
+    # -- Existing secret containing the Microsoft Entra application that reads and writes the container.
     existingSecret: ""
-    # -- Cosmos DB connection string (chart creates a Secret when set and existingSecret is empty).
-    connectionString: ""
-    # -- Secret key for the Cosmos DB connection string.
-    connectionStringKey: connection_string
+    # -- Secret key for the tenant ID.
+    tenantIdKey: tenant_id
+    # -- Secret key for the client ID.
+    clientIdKey: client_id
+    # -- Secret key for the client secret.
+    clientSecretKey: client_secret
 
 # @section -- ntfy settings
 ntfy:
