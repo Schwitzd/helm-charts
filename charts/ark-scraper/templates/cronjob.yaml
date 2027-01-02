@@ -87,30 +87,18 @@ spec:
                       key: {{ .Values.postgres.auth.passwordKey }}
                 {{- end }}
                 {{- end }}
-                {{- if .Values.mailer.enabled }}
-                {{- if .Values.mailer.apiUrl }}
-                - name: MAILER_API_URL
-                  value: {{ .Values.mailer.apiUrl | quote }}
-                {{- end }}
-                - name: MAILER_INCLUDE_TRACEBACK
-                  value: {{ .Values.mailer.includeTraceback | quote }}
-                {{- if .Values.mailer.toEmails }}
-                - name: TO_EMAILS
-                  value: {{ .Values.mailer.toEmails | quote }}
-                {{- end }}
-                {{- if .Values.mailer.api.existingSecret }}
-                - name: MAILER_API_KEY
+                {{- if .Values.ntfy.enabled }}
+                - name: NTFY_URL
+                  value: {{ .Values.ntfy.url | quote }}
+                - name: NTFY_TOPIC
+                  value: {{ .Values.ntfy.topic | quote }}
+                - name: NTFY_INCLUDE_TRACEBACK
+                  value: {{ .Values.ntfy.includeTraceback | quote }}
+                - name: NTFY_TOKEN
                   valueFrom:
                     secretKeyRef:
-                      name: {{ .Values.mailer.api.existingSecret }}
-                      key: {{ .Values.mailer.api.apiKeyKey }}
-                {{- else if .Values.mailer.api.apiKey }}
-                - name: MAILER_API_KEY
-                  valueFrom:
-                    secretKeyRef:
-                      name: {{ include "ark-scraper.mailerSecretName" . }}
-                      key: {{ .Values.mailer.api.apiKeyKey }}
-                {{- end }}
+                      name: {{ .Values.ntfy.auth.existingSecret | default (include "ark-scraper.ntfySecretName" .) }}
+                      key: {{ .Values.ntfy.auth.tokenKey }}
                 {{- end }}
                 {{- with .Values.extraEnv }}
                 {{- toYaml . | nindent 16 }}

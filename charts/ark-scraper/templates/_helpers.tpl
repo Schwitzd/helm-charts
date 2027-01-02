@@ -31,21 +31,19 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | quote }}
 {{- end -}}
 {{- end -}}
 
-{{- define "ark-scraper.validateMailer" -}}
-{{- if .Values.mailer.enabled -}}
-{{- if empty .Values.mailer.apiUrl -}}
-{{- fail "mailer.apiUrl is required when mailer.enabled is true" -}}
+{{- define "ark-scraper.validateNtfy" -}}
+{{- if .Values.ntfy.enabled -}}
+{{- if empty .Values.ntfy.url -}}
+{{- fail "ntfy.url is required when ntfy.enabled is true" -}}
 {{- end -}}
-{{- if empty .Values.mailer.toEmails -}}
-{{- fail "mailer.toEmails is required when mailer.enabled is true" -}}
+{{- if empty .Values.ntfy.topic -}}
+{{- fail "ntfy.topic is required when ntfy.enabled is true" -}}
 {{- end -}}
-{{- $hasExisting := not (empty .Values.mailer.api.existingSecret) -}}
-{{- $hasInline := not (empty .Values.mailer.api.apiKey) -}}
-{{- if and $hasExisting $hasInline -}}
-{{- fail "mailer.api.existingSecret and mailer.api.apiKey are mutually exclusive; set only one when mailer.enabled is true" -}}
+{{- if and .Values.ntfy.auth.existingSecret .Values.ntfy.auth.token -}}
+{{- fail "ntfy.auth.existingSecret and ntfy.auth.token are mutually exclusive; set only one" -}}
 {{- end -}}
-{{- if not (or $hasExisting $hasInline) -}}
-{{- fail "mailer.api.existingSecret or mailer.api.apiKey must be set when mailer.enabled is true" -}}
+{{- if not (or .Values.ntfy.auth.existingSecret .Values.ntfy.auth.token) -}}
+{{- fail "ntfy.auth.existingSecret or ntfy.auth.token must be set when ntfy.enabled is true" -}}
 {{- end -}}
 {{- end -}}
 {{- end -}}
@@ -54,8 +52,8 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | quote }}
 {{- printf "%s-postgres" (include "ark-scraper.fullname" .) -}}
 {{- end -}}
 
-{{- define "ark-scraper.mailerSecretName" -}}
-{{- printf "%s-mailer" (include "ark-scraper.fullname" .) -}}
+{{- define "ark-scraper.ntfySecretName" -}}
+{{- printf "%s-ntfy" (include "ark-scraper.fullname" .) -}}
 {{- end -}}
 
 {{- define "ark-scraper.arkConfigMapName" -}}
