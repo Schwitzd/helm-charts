@@ -58,6 +58,16 @@ entries:
     version: 0.1.0
   ark-scraper:
   - apiVersion: v2
+    appVersion: 2.0.0
+    created: "2027-01-02T13:16:40.004658943Z"
+    description: CronJob chart for the ARK Scraper
+    digest: db97cbd910dc37804e08acd6411477d9b31b2a83ca3f3dcfe1cf6dc4ba9ea92e
+    name: ark-scraper
+    type: application
+    urls:
+    - ark-scraper-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
     appVersion: 0.6.0
     created: "2026-10-06T18:35:07.584915297Z"
     description: CronJob chart for the ARK Scraper
@@ -193,4 +203,4 @@ entries:
     urls:
     - stocks-alert-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-30T09:57:29.014002698Z"
+generated: "2027-01-02T13:16:40.004675247Z"
