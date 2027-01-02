@@ -3,7 +3,7 @@ image:
   # -- Container image repository.
   repository: schwitzd/ark-scraper
   # -- Container image tag.
-  tag: 0.6.0
+  tag: 2.0.0
   # -- Image pull policy.
   pullPolicy: IfNotPresent
 
@@ -48,23 +48,23 @@ postgres:
     # -- Secret key for the PostgreSQL password.
     passwordKey: password
 
-# @section -- Mailer settings
-mailer:
-  # -- Enable mailer integration.
+# @section -- ntfy settings
+ntfy:
+  # -- Enable ntfy notifications.
   enabled: true
-  # -- Mailer API base URL.
-  apiUrl: ""
+  # -- Base URL of the ntfy server.
+  url: ""
+  # -- Topic the notifications are published to.
+  topic: ""
   # -- Whether to include traceback details in notifications.
   includeTraceback: "false"
-  # -- Comma-separated list of recipient email addresses.
-  toEmails: ""
-  api:
-    # -- Existing secret containing the mailer API key.
+  auth:
+    # -- Existing secret containing the ntfy access token.
     existingSecret: ""
-    # -- Mailer API key (chart creates a Secret when set and existingSecret is empty).
-    apiKey: ""
-    # -- Secret key for the mailer API key.
-    apiKeyKey: api_key
+    # -- ntfy access token (chart creates a Secret when set and existingSecret is empty).
+    token: ""
+    # -- Secret key for the ntfy access token.
+    tokenKey: token
 
 # @section -- Pod configuration
 # -- Additional environment variables for the pod.

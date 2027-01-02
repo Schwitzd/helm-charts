@@ -1,6 +1,6 @@
 # ark-scraper
 
-![Version: 0.1.1](https://img.shields.io/badge/Version-0.1.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.6.0](https://img.shields.io/badge/AppVersion-0.6.0-informational?style=flat-square)
+![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.0.0](https://img.shields.io/badge/AppVersion-2.0.0-informational?style=flat-square)
 
 CronJob chart for the ARK Scraper
 
@@ -18,16 +18,16 @@ CronJob chart for the ARK Scraper
 | fullnameOverride | string | `""` | Override full release name for resources. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | image.repository | string | `"schwitzd/ark-scraper"` | Container image repository. |
-| image.tag | string | `"0.6.0"` | Container image tag. |
-| mailer.api.apiKey | string | `""` | Mailer API key (chart creates a Secret when set and existingSecret is empty). |
-| mailer.api.apiKeyKey | string | `"api_key"` | Secret key for the mailer API key. |
-| mailer.api.existingSecret | string | `""` | Existing secret containing the mailer API key. |
-| mailer.apiUrl | string | `""` | Mailer API base URL. |
-| mailer.enabled | bool | `true` | Enable mailer integration. |
-| mailer.includeTraceback | string | `"false"` | Whether to include traceback details in notifications. |
-| mailer.toEmails | string | `""` | Comma-separated list of recipient email addresses. |
+| image.tag | string | `"2.0.0"` | Container image tag. |
 | nameOverride | string | `""` | Override chart name for resources. |
 | nodeSelector | object | `{}` | Node selector for pod scheduling. |
+| ntfy.auth.existingSecret | string | `""` | Existing secret containing the ntfy access token. |
+| ntfy.auth.token | string | `""` | ntfy access token (chart creates a Secret when set and existingSecret is empty). |
+| ntfy.auth.tokenKey | string | `"token"` | Secret key for the ntfy access token. |
+| ntfy.enabled | bool | `true` | Enable ntfy notifications. |
+| ntfy.includeTraceback | string | `"false"` | Whether to include traceback details in notifications. |
+| ntfy.topic | string | `""` | Topic the notifications are published to. |
+| ntfy.url | string | `""` | Base URL of the ntfy server. |
 | podAnnotations | object | `{}` | Annotations to add to the pod. |
 | podLabels | object | `{}` | Labels to add to the pod. |
 | podSecurityContext | object | `{"fsGroup":10001,"runAsGroup":10001,"runAsNonRoot":true,"runAsUser":10001}` | Pod-level security context applied to all containers. |
